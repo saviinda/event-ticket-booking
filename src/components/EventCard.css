@@ -1,0 +1,88 @@
+.event-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.event-image {
+  height: 200px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+}
+
+.event-date-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: white;
+  padding: 8px 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.month {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.day {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+.event-info {
+  padding: 20px;
+}
+
+.event-info h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.event-location, .event-time {
+  color: #666;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.event-price {
+  color: #667eea;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.event-description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.book-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: opacity 0.3s ease;
+}
+
+.book-btn:hover {
+  opacity: 0.9;
+}
