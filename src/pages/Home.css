@@ -1,14 +1,14 @@
 
 .hero-section {
   position: relative;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: linear-gradient(135deg, #0f172a 0%, #111827 50%, #1e293b 100%);
+  color: #f8fafc;
   padding: 100px 20px;
   text-align: center;
   overflow: hidden;
 }
 
-
+/* Animated glow effect */
 .hero-section::before {
   content: "";
   position: absolute;
@@ -16,13 +16,23 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
-  animation: floatGlow 8s infinite linear;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.18) 0%,
+    rgba(168, 85, 247, 0.12) 25%,
+    transparent 65%
+  );
+  animation: floatGlow 10s linear infinite;
 }
 
 @keyframes floatGlow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .hero-content {
@@ -31,77 +41,140 @@
 }
 
 .hero-content h1 {
-  font-size: 3.5rem;
+  font-size: 3.8rem;
   font-weight: 800;
   margin-bottom: 20px;
   letter-spacing: -1px;
-  text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  color: #ffffff;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
 }
 
 .hero-content p {
   font-size: 1.25rem;
-  margin-bottom: 30px;
-  opacity: 0.9;
+  margin-bottom: 35px;
+  color: #cbd5e1;
+  opacity: 0.95;
+  line-height: 1.8;
+}
+
+
+.hero-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+}
+
+.hero-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.45);
 }
 
 
 .featured-events {
-  padding: 80px 20px;
-  background: #f8f9fc;
+  padding: 90px 20px;
+  background: #020617;
 }
 
 .featured-events h2 {
   text-align: center;
-  margin-bottom: 50px;
-  font-size: 2rem;
+  margin-bottom: 60px;
+  font-size: 2.3rem;
   font-weight: 700;
-  color: #333;
+  color: #f8fafc;
   position: relative;
 }
 
 
 .featured-events h2::after {
   content: "";
-  width: 80px;
+  width: 90px;
   height: 4px;
-  background: linear-gradient(90deg, #667eea, #764ba2);
+  background: linear-gradient(90deg, #6366f1, #a855f7);
   display: block;
-  margin: 10px auto 0;
-  border-radius: 10px;
+  margin: 12px auto 0;
+  border-radius: 20px;
 }
 
 
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 30px;
-  max-width: 1200px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 35px;
+  max-width: 1250px;
   margin: 0 auto;
 }
 
 
 .event-card {
-  background: white;
-  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  transition: all 0.3s ease;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+  transition: all 0.35s ease;
   cursor: pointer;
 }
 
 .event-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+
+.event-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+
+.event-content {
+  padding: 24px;
+}
+
+.event-content h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.event-content p {
+  color: #94a3b8;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+
+.event-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #8b5cf6;
 }
 
 
 @media (max-width: 768px) {
+  .hero-section {
+    padding: 80px 20px;
+  }
+
   .hero-content h1 {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
   }
 
   .hero-content p {
     font-size: 1rem;
+  }
+
+  .featured-events h2 {
+    font-size: 1.8rem;
   }
 
   .events-grid {
